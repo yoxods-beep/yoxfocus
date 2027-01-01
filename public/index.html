@@ -1213,7 +1213,7 @@ if(live()&&S.u.pay.t&&!S.u.pay.cancel){o.remove();toast('Antes cancela tu suscri
 b.disabled=true;b.innerHTML='<i class="spin"></i>';if(c&&!c.sim){try{await cta('/eliminar',{s:c.s})}catch(x){if(x.st!==401){b.disabled=false;b.textContent='Eliminar definitivamente';return o.querySelector('.perr[role]').textContent=x.st===409?x.message:'No se pudo eliminar tu cuenta del servidor. Comprueba tu conexión.'}}}wipe()})}
 /* --- textos legales --- */
 /* textos legales: los usan la app y el servidor. {T}=titular {C}=correo {P}=precio */
-const LEGAL={fecha:'26 de diciembre de 2026',docs:{
+const LEGAL={fecha:'1 de enero de 2027',docs:{
 priv:['Política de privacidad',[
 ['En pocas palabras','YoxFocus guarda tus tareas, tu calendario, tus sesiones y tu foto en tu móvil. Solo si creas una cuenta se guarda además una copia. No hay anuncios, no hay analítica, no te seguimos y no vendemos ni cedemos tus datos.'],
 ['Quién es el responsable','{R}'],
@@ -1232,7 +1232,7 @@ term:['Términos de uso',[
 ['Qué es YoxFocus','Una app personal para organizar tareas, calendario, concentración y ejercicio en casa. El plan Gratis no caduca. Debes tener al menos 14 años.'],
 ['YoxFocus PRO','Suscripción mensual o anual con tareas ilimitadas, ejercicio diario, historial completo, acabados, sonidos y verificación azul en tu perfil. La verificación es una insignia de suscriptor: no acredita tu identidad.'],
 ['Precio y renovación','PRO cuesta {P} al mes o {A} al año, según el plan que elijas, impuestos incluidos. Se cobra en tu tarjeta al confirmar la compra y se renueva automáticamente cada mes o cada año, según tu plan, por el mismo importe, salvo que la canceles antes de que termine el periodo. No hay prueba gratuita ni permanencia. Si cambia el precio, te avisaremos antes y, cuando haga falta, te pediremos permiso.'],
-['Cancelar y reembolsos','Puedes cancelar cuando quieras desde Ajustes › Gestionar suscripción. Mantendrás PRO hasta el final del periodo pagado. Borrar la app no cancela la suscripción. Si pagaste con tarjeta, escríbenos y lo gestionamos. PRO se activa en el momento porque así lo pides al pagar. Conservas los derechos que te da la ley como consumidor, incluido el de desistimiento cuando corresponda.'],
+['Cancelar y reembolsos','Puedes cancelar cuando quieras desde Ajustes › Gestionar suscripción. Mantendrás PRO hasta el final del periodo pagado. Borrar la app no cancela la suscripción. Si pides el reembolso en los 14 días siguientes a tu primera compra de PRO, te devolvemos el importe: escríbenos. Pasados esos 14 días no se devuelven los periodos ya empezados, salvo que la ley diga otra cosa. PRO se activa en el momento porque así lo pides al pagar. Conservas los derechos que te da la ley como consumidor, incluido el de desistimiento cuando corresponda.'],
 ['Ejercicio y salud','Los ejercicios son orientativos y no son consejo médico. Consulta a tu médico antes de empezar, sobre todo si tienes una lesión, una enfermedad o estás embarazada, y para si notas dolor, mareo o falta de aire.'],
 ['Tu cuenta','Crear una cuenta es opcional. Puedes hacerlo con Google, con Apple o con tu correo. Usa datos tuyos, guarda bien la contraseña y avísanos si crees que alguien ha entrado. Puedes eliminarla cuando quieras desde Ajustes.'],
 ['Uso correcto','No copies, vendas ni modifiques la app, no intentes saltarte los pagos ni la uses para algo ilegal. El diseño, los textos y los gráficos de YoxFocus están protegidos; tus tareas y tus fotos son tuyas.'],
