@@ -1,0 +1,10 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>Inicio</title>
+<style>
+html{height:100%;background:#000;color:#fff;font-family:Inter,system-ui,sans-serif}
+body{height:100%;margin:0;display:grid;place-content:center;justify-items:center;gap:28px}
+img{width:300px;image-rendering:auto}
+time{font-size:84px;font-weight:600;letter-spacing:-.045em;font-variant-numeric:tabular-nums;line-height:1}
+p{margin:0;color:#8b8b8b;font-size:19px}
+</style><img src="mascota.png" alt=""><time id="t"></time><p id="d"></p>
+<script>const f=()=>{const n=new Date();t.textContent=n.toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'});
+d.textContent=n.toLocaleDateString('es',{weekday:'long',day:'numeric',month:'long'})};f();setInterval(f,1e3)</script></html>
