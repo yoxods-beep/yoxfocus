@@ -1,0 +1,51 @@
+{
+ "outputDirectory": "public",
+ "framework": null,
+ "buildCommand": null,
+ "headers": [
+  {
+   "source": "/(.*)",
+   "headers": [
+    {
+     "key": "X-Content-Type-Options",
+     "value": "nosniff"
+    },
+    {
+     "key": "Referrer-Policy",
+     "value": "strict-origin-when-cross-origin"
+    },
+    {
+     "key": "X-Frame-Options",
+     "value": "DENY"
+    }
+   ]
+  },
+  {
+   "source": "/sw.js",
+   "headers": [
+    {
+     "key": "Cache-Control",
+     "value": "no-cache"
+    }
+   ]
+  }
+ ],
+ "rewrites": [
+  {
+   "source": "/privacidad",
+   "destination": "https://yoxfocus.yoxfocus.workers.dev/web/privacidad"
+  },
+  {
+   "source": "/terminos",
+   "destination": "https://yoxfocus.yoxfocus.workers.dev/web/terminos"
+  },
+  {
+   "source": "/soporte",
+   "destination": "https://yoxfocus.yoxfocus.workers.dev/soporte"
+  },
+  {
+   "source": "/eliminar-cuenta",
+   "destination": "https://yoxfocus.yoxfocus.workers.dev/eliminar-cuenta"
+  }
+ ]
+}
