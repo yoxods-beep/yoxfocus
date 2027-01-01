@@ -31,3 +31,7 @@ Aquí el ordenador del agente es tu propia máquina: su terminal puede leer tus 
 | `app/`, `components/` | La app |
 
 El permiso para cambiar algo en tus apps conectadas lo exige el servidor (`lib/agent/policy.ts`). Lo que hace con el navegador o la terminal depende de que el modelo siga la instrucción de preguntar antes.
+
+## APK para Android
+
+`android/compilar.sh` lo crea sin Android Studio. La app pregunta la dirección de tu agente al abrirla por primera vez y, cerrada, mira cada 15 minutos si te ha escrito para avisarte. Guarda la clave con la que lo firmas: sin ella no podrás actualizarlo encima.
