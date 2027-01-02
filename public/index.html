@@ -1213,9 +1213,10 @@ if(live()&&S.u.pay.t&&!S.u.pay.cancel){o.remove();toast('Antes cancela tu suscri
 b.disabled=true;b.innerHTML='<i class="spin"></i>';if(c&&!c.sim){try{await cta('/eliminar',{s:c.s})}catch(x){if(x.st!==401){b.disabled=false;b.textContent='Eliminar definitivamente';return o.querySelector('.perr[role]').textContent=x.st===409?x.message:'No se pudo eliminar tu cuenta del servidor. Comprueba tu conexión.'}}}wipe()})}
 /* --- textos legales --- */
 /* textos legales: los usan la app y el servidor. {T}=titular {C}=correo {P}=precio */
-const LEGAL={fecha:'1 de enero de 2027',docs:{
+const LEGAL={fecha:'2 de enero de 2027',docs:{
 priv:['Política de privacidad',[
-['En pocas palabras','YoxFocus guarda tus tareas, tu calendario, tus sesiones y tu foto en tu móvil. Solo si creas una cuenta se guarda además una copia. No hay anuncios, no hay analítica, no te seguimos y no vendemos ni cedemos tus datos.'],
+['En pocas palabras','YoxFocus guarda tus tareas, tu calendario, tus sesiones y tu foto en tu móvil. Solo si creas una cuenta se guarda además una copia. No hay anuncios y no vendemos tus datos. En la web, y solo si lo aceptas, usamos Google Analytics para contar las visitas. Las apps de móvil no llevan analítica.'],
+['Estadísticas de la web (Google Analytics)','Solo en la web y solo si pulsas «Aceptar». Sirve para saber cuánta gente entra y mejorar la web. Google Analytics recoge las páginas que ves, desde dónde llegas, tu ubicación aproximada, el tipo de dispositivo y navegador, y guarda cookies (_ga) hasta 2 años. Lo presta Google Ireland Ltd., que puede tratar datos en Estados Unidos con las garantías del Marco de Privacidad de Datos UE-EE. UU. La base es tu consentimiento. Puedes cambiar tu elección cuando quieras en https://yoxfocus.yoxfocus.workers.dev/?cookies=1'],
 ['Quién es el responsable','{R}'],
 ['Qué datos se usan y para qué','• Nombre y foto que eliges: para mostrar tu perfil. Se quedan en tu móvil.\n• Tareas, eventos, sesiones de concentración y ejercicios completados: para que la app funcione y calcular tus rachas. Se quedan en tu móvil.\n• Si creas una cuenta (es opcional): tu correo o el identificador de tu cuenta de Google o Apple, y una copia de los datos anteriores, para guardarla y recuperarla en otro móvil. Esa copia incluye los ejercicios que has completado.\n• Si te registras con correo y contraseña: tu contraseña no sale del móvil. Se convierte en una clave y el servidor guarda solo una versión cifrada de ella, que no permite conocerla.\n• Para frenar intentos de acceso ajenos: un código calculado a partir de tu correo y de tu conexión, durante un tiempo breve. No guardamos tu dirección IP.\n• Si contratas PRO: Stripe gestiona el pago con tarjeta. YoxFocus solo recibe si la suscripción está activa, cuándo se renueva y las cuatro últimas cifras de la tarjeta; nunca ve el número completo.\nYoxFocus no accede a tus contactos, tu ubicación, tu micrófono ni tus datos de salud del móvil. A tu galería solo cuando tú eliges una foto.'],
 ['Base legal','Ejecutar el servicio que pides (la app y PRO), tu consentimiento (cuenta, copia de tus ejercicios, avisos y foto), nuestro interés legítimo en proteger las cuentas y el cumplimiento de obligaciones legales. Puedes retirar tu consentimiento cuando quieras.'],
@@ -1456,4 +1457,16 @@ if(FN&&FN.widget)FN.widget.onResume(()=>{if(VN())vCarga(S.scr==='vida')});
 if(S.scr==='vida'||S.scr==='niveles')S.scr='app';avM();if(VN())setTimeout(()=>vCarga(),600);
 render();
 </script><script>if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js')</script>
+<script>(function(){var ID='G-6S29MJF3KG',K='yox-ga',v=null;try{v=localStorage.getItem(K)}catch(e){}
+function carga(){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(s);
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());
+gtag('config',ID,{page_location:location.origin+location.pathname,allow_google_signals:false,allow_ad_personalization_signals:false})}
+function borra(){document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n.indexOf('_ga')===0){var h=location.hostname;['','; domain='+h,'; domain=.'+h].forEach(function(d){document.cookie=n+'=; Max-Age=0; path=/'+d})}})}
+function aviso(){var d=document.createElement('div');d.id='yox-cookies';d.setAttribute('role','dialog');d.setAttribute('aria-label','Cookies');
+d.style.cssText='position:fixed;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top));max-width:460px;margin:auto;z-index:2147483647;background:#151517;color:#f5f5f7;border:1px solid #333;border-radius:18px;padding:16px;font:14px/1.45 system-ui,sans-serif;box-shadow:0 10px 40px #000a';
+d.innerHTML='<div>Usamos cookies de Google Analytics para contar las visitas y mejorar la web. Solo si aceptas. <a href="/web/privacidad" style="color:inherit">Más información</a></div><div style="display:flex;gap:8px;margin-top:12px"><button data-v="no">Rechazar</button><button data-v="si">Aceptar</button></div>';
+d.querySelectorAll('button').forEach(function(b){b.style.cssText='flex:1;padding:11px;border-radius:12px;border:0;background:#f5f5f7;color:#000;font:600 14px system-ui;cursor:pointer';
+b.onclick=function(e){e.stopPropagation();var n=b.getAttribute('data-v');try{localStorage.setItem(K,n)}catch(x){}d.remove();if(n==='si')carga();else{var antes=v==='si';borra();if(antes)location.reload()}v=n}});
+document.body.appendChild(d)}
+var cambiar=/[?&]cookies=1/.test(location.search);if(v==='si')carga();if(!v||cambiar)aviso()})()</script>
 </body></html>
